@@ -6,10 +6,12 @@ import pytest
 @pytest.fixture
 def post(user):
     from posts.models import Post
-    image = tempfile.NamedTemporaryFile(suffix=".jpg").name
-    return Post.objects.create(text='Тестовый пост 1',
-                               author=user, image=image)
-
+    with tempfile.NamedTemporaryFile(suffix=".jpg") as image_file:
+        return Post.objects.create(
+            text='???????? ???? 1',
+            author=user,
+            image=image_file.name,
+        )
 
 @pytest.fixture
 def post_2(user, group_1):

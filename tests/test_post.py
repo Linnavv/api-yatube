@@ -1,12 +1,12 @@
 from http import HTTPStatus
+from typing import ClassVar
 
 import pytest
-
 from posts.models import Post
 
 
 class TestPostAPI:
-    VALID_DATA = {'text': 'Поменяли текст статьи'}
+    VALID_DATA: ClassVar[dict] = {'text': '???????? ????? ??????'}
 
     def test_post_not_found(self, client, post):
         response = client.get('/api/v1/posts/')

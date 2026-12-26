@@ -1,7 +1,6 @@
 from http import HTTPStatus
 
 import pytest
-
 from posts.models import Comment
 
 
@@ -310,7 +309,7 @@ class TestCommentAPI:
             'ответ со статусом 204.'
         )
 
-        test_comment = Comment.objects.filter(id=post.id).first()
+        test_comment = Comment.objects.filter(id=comment_1_post.id).first()
         assert not test_comment, (
             'Проверьте, что DELETE-запрос автора комментария к '
             '`/api/v1/posts/{post.id}/comments/{comment.id}/` удаляет '
@@ -318,8 +317,8 @@ class TestCommentAPI:
         )
 
     @pytest.mark.django_db(transaction=True)
-    def test_comment_delete_by_author(self, user_client,
-                                      post, comment_2_post):
+    def test_comment_delete_by_another_author(self, user_client,
+                                              post, comment_2_post):
         response = user_client.delete(
             f'/api/v1/posts/{post.id}/comments/{comment_2_post.id}/'
         )
